@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لائحة التلاميذ المؤقتة</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      background-color: #f2f2f2;
+      margin: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .niveau-card {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      margin-bottom: 30px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .niveau-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    th, td {
+      border: 1px solid #999;
+      padding: 8px;
+    }
+
+    th {
+      background-color: #e6ffe6;
+    }
+
+    .pagination {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .pagination button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    .pagination button.disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📋 لائحة التلاميذ المؤقتة (60 تلميذ لكل مستوى)</h2>
+
+  <!-- المستوى 1 -->
+  <div class="niveau-card">
+    <div class="niveau-title">المستوى 1</div>
+    <table>
+      <thead>
+        <tr>
+          <th>رقم</th>
+          <th>الاسم الكامل</th>
+          <th>تاريخ الميلاد</th>
+          <th>رقم الهاتف</th>
+        </tr>
+      </thead>
+      <tbody id="niveau1">
+        <!-- التلاميذ سيظهرون هنا باستخدام JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- زر التنقل بين الصفحات -->
+  <div class="pagination">
+    <button id="prevBtn" class="disabled" onclick="changePage('prev')">السابق</button>
+    <button id="nextBtn" onclick="changePage('next')">التالي</button>
+  </div>
+
+  <script>
+    // بيانات التلاميذ للمستوى 1 (مثال)
+    const niveau1Data = [
+      {name: "ياسين العلوي", birthDate: "2017-09-10", phone: "0600000001"},
+      {name: "نهيلة أيت علي", birthDate: "2017-11-05", phone: "0600000002"},
+      {name: "محمد بن سعيد", birthDate: "2017-08-20", phone: "0600000003"},
+      {name: "فاطمة الزهراء القادري", birthDate: "2017-10-15", phone: "0600000004"},
+      {name: "أمين عزيز", birthDate: "2017-12-25", phone: "0600000005"},
+      // ... إضافة باقي التلاميذ حتى 60
+    ];
+
+    let currentPage = 0;
+    const itemsPerPage = 5;
+
+    // دالة لعرض التلاميذ في الصفحة
+    function renderPage() {
+      const start = currentPage * itemsPerPage;
+      const end = start + itemsPerPage;
+      const dataToDisplay = niveau1Data.slice(start, end);
+
+      // تحديث الجدول
+      const tbody = document.getElementById("niveau1");
+      tbody.innerHTML = "";
+
+      dataToDisplay.forEach((student, index) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${start + index + 1}</td>
+          <td>${student.name}</td>
+          <td>${student.birthDate}</td>
+          <td>${student.phone}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // تفعيل/تعطيل الأزرار حسب الصفحة الحالية
+      document.getElementById("prevBtn").classList.toggle("disabled", currentPage === 0);
+      document.getElementById("nextBtn").classList.toggle("disabled", end >= niveau1Data.length);
+    }
+
+    // دالة لتغيير الصفحة
+    function changePage(direction) {
+      if (direction === 'next') {
+        if (currentPage * itemsPerPage < niveau1Data.length) {
+          currentPage++;
+        }
+      } else if (direction === 'prev') {
+        if (currentPage > 0) {
+          currentPage--;
+        }
+      }
+      renderPage();
+    }
+
+    // عرض التلاميذ في أول تحميل
+    renderPage();
+  </script>
+
+</body>
+</html>
